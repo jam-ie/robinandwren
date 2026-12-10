@@ -5,23 +5,61 @@ import ProductCard from "@/components/ProductCard";
 
 export const metadata: Metadata = {
   title: "Robin & Wren Studio — Shop",
-  description: "Watercolor prints, greeting cards, small goods, and original paintings by Kathy Chandler.",
+  description: "Watercolor art, cards, tea towels, ornaments, and more by Kathy Chandler. Made to order in Vermont.",
 };
 
-export default async function ShopPage() {
-  const [prints, cards, smallGoods, originals] = await Promise.all([
-    getProducts("prints"),
-    getProducts("cards"),
-    getProducts("small-goods"),
-    getProducts("originals"),
-  ]);
+const sections = [
+  {
+    id: "book",
+    label: "The Book",
+    href: "/book",
+    category: "book" as const,
+    description: "Christmas in the Forest — a hand-illustrated watercolor children's book.",
+  },
+  {
+    id: "prints",
+    label: "Prints",
+    href: "/shop/prints",
+    category: "prints" as const,
+    description: "5×7 art prints on archival paper. $15 each — or any 2 for $25.",
+  },
+  {
+    id: "cards",
+    label: "Cards",
+    href: "/shop/cards",
+    category: "cards" as const,
+    description: "Christmas cards in 11 designs. $5 each — or any 6 for $25.",
+  },
+  {
+    id: "tea-towels",
+    label: "Tea Towels",
+    href: "/shop/tea-towels",
+    category: "tea-towels" as const,
+    description: "Flour sack cotton tea towels in 7 watercolor designs. $25 each.",
+  },
+  {
+    id: "ornaments-garland",
+    label: "Ornaments & Garland",
+    href: "/shop/ornaments-garland",
+    category: "ornaments-garland" as const,
+    description: "Paper ornaments ($10 each — any 3 for $25) and garland ($30).",
+  },
+  {
+    id: "gift-tags-stickers",
+    label: "Gift Tags & Stickers",
+    href: "/shop/gift-tags-stickers",
+    category: "gift-tags-stickers" as const,
+    description: "Gift tag sets of 8 ($12) and matte vinyl sticker sheets ($8).",
+  },
+];
 
-  const sections = [
-    { id: "prints",      label: "Prints",      href: "/shop/prints",       products: prints,     description: "Hand-painted watercolors, reproduced on archival paper." },
-    { id: "cards",       label: "Cards",       href: "/shop/cards",        products: cards,      description: "Greeting cards for every season. Singles or packs of 8." },
-    { id: "small-goods", label: "Small Goods", href: "/shop/small-goods",  products: smallGoods, description: "Useful, beautiful things for every day." },
-    { id: "originals",   label: "Originals",   href: "/shop/originals",    products: originals,  description: "One-of-a-kind paintings, hand-painted in the studio." },
-  ];
+export default async function ShopPage() {
+  const allSections = await Promise.all(
+    sections.map(async (s) => ({
+      ...s,
+      products: await getProducts(s.category),
+    }))
+  );
 
   return (
     <>
@@ -37,19 +75,13 @@ export default async function ShopPage() {
         </p>
       </section>
 
-      {/* Section nav */}
+      {/* Section anchor nav */}
       <nav className="sticky top-[73px] z-40 bg-white/95 backdrop-blur-sm border-b border-paper-deeper px-6">
-        <div className="max-w-5xl mx-auto flex items-center gap-8 overflow-x-auto py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          {[
-            { label: "Prints", anchor: "#prints" },
-            { label: "Cards", anchor: "#cards" },
-            { label: "Small Goods", anchor: "#small-goods" },
-            { label: "Originals", anchor: "#originals" },
-            { label: "Fabric", anchor: "#fabric" },
-          ].map(({ label, anchor }) => (
+        <div className="max-w-5xl mx-auto flex items-center gap-6 overflow-x-auto py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          {sections.map(({ id, label }) => (
             <a
-              key={anchor}
-              href={anchor}
+              key={id}
+              href={`#${id}`}
               className="font-body text-xs tracking-widest uppercase text-navy/60 hover:text-navy transition-colors whitespace-nowrap"
             >
               {label}
@@ -58,9 +90,9 @@ export default async function ShopPage() {
         </div>
       </nav>
 
-      {sections.map(({ id, label, href, products, description }, i) => (
+      {allSections.map(({ id, label, href, products, description }, i) => (
         <section
-          key={label}
+          key={id}
           id={id}
           className={`px-6 py-14 scroll-mt-28 ${i % 2 === 0 ? "bg-paper-dark" : "bg-paper"}`}
         >
@@ -78,7 +110,7 @@ export default async function ShopPage() {
             </div>
             <p className="font-body text-sm text-navy/50 mb-8">{description}</p>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -86,28 +118,6 @@ export default async function ShopPage() {
           </div>
         </section>
       ))}
-
-      {/* Fabric callout */}
-      <section id="fabric" className={`px-6 py-14 scroll-mt-28 ${sections.length % 2 === 0 ? "bg-paper-dark" : "bg-paper"}`}>
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-baseline justify-between mb-2">
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-navy">Fabric</h2>
-            <Link
-              href="/shop/fabric"
-              className="font-body text-xs tracking-widest uppercase text-navy/50 border-b border-navy/20 pb-0.5 hover:text-navy hover:border-navy/50 transition-colors shrink-0 ml-6"
-            >
-              Visit shop
-            </Link>
-          </div>
-          <p className="font-body text-sm text-navy/50 mb-8">Original watercolor patterns, printed on fabric through Spoonflower.</p>
-          <Link
-            href="/shop/fabric"
-            className="inline-block border border-navy/30 text-navy font-body text-xs tracking-widest uppercase px-8 py-3 hover:border-navy transition-colors"
-          >
-            Visit the Fabric Shop
-          </Link>
-        </div>
-      </section>
     </>
   );
 }

@@ -1,69 +1,101 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { type Product } from "@/lib/products";
+import { type CatalogProduct } from "@/lib/products";
 import { formatPrice } from "@/lib/utils";
 
-export default function ProductDetail({ product }: { product: Product }) {
-  const [selectedId, setSelectedId] = useState(product.variants[0].id);
-  const selected = product.variants.find((v) => v.id === selectedId)!;
+export default function ProductDetail({ product }: { product: CatalogProduct }) {
+  const [selectedDesign, setSelectedDesign] = useState(
+    product.designs?.[0]?.name ?? null
+  );
+
+  const currentDesign = product.designs?.find((d) => d.name === selectedDesign);
+  const displayImage = currentDesign?.image ?? product.image;
+
+  const params = new URLSearchParams({ product: product.id });
+  if (selectedDesign) params.set("design", selectedDesign);
 
   return (
-    <div className="space-y-6">
-      {product.variants.length > 1 && (
-        <div>
-          <p className="font-body text-xs tracking-widest uppercase text-navy/50 mb-3">
-            Size
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {product.variants.map((v) => (
-              <button
-                key={v.id}
-                onClick={() => setSelectedId(v.id)}
-                className={`font-body text-sm px-5 py-2 border transition-colors ${
-                  selectedId === v.id
-                    ? "bg-navy text-paper border-navy"
-                    : "bg-paper border-paper-deeper text-navy/70 hover:border-navy/40"
-                }`}
-              >
-                {v.label}
-              </button>
-            ))}
+    <div className="grid md:grid-cols-2 gap-14 items-start">
+      {/* Image */}
+      <div
+        className="relative w-full bg-white shadow-md overflow-hidden"
+        style={{ aspectRatio: "4/5" }}
+      >
+        {displayImage ? (
+          <Image
+            src={displayImage}
+            fill
+            className="object-contain p-6"
+            alt={selectedDesign ?? product.title}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            priority
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <p className="font-body text-xs text-navy/30 tracking-widest uppercase text-center px-8">
+              Image coming soon
+            </p>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      <p className="font-heading text-4xl font-light text-navy">
-        {formatPrice(selected.price)}
-      </p>
-
-      {product.sold ? (
-        <div className="inline-block bg-navy/10 text-navy/40 font-body text-xs tracking-widest uppercase px-10 py-4 cursor-not-allowed select-none">
-          Sold
-        </div>
-      ) : (
-        <button
-          className="block w-full sm:w-auto bg-blue text-paper font-body text-xs tracking-widest uppercase px-10 py-4 hover:bg-blue-dark transition-colors"
-          onClick={() => alert("Checkout coming in Phase 2!")}
-        >
-          Buy Now
-        </button>
-      )}
-
-      {product.category === "originals" && !product.sold && (
-        <p className="font-body text-xs text-navy/50 leading-relaxed">
-          Original paintings are shipped directly by Kathy — please allow 3–5 business days for packing and careful handling.
+      {/* Details */}
+      <div className="pt-2 space-y-6">
+        <p className="font-body text-sm leading-7 text-navy/70">
+          {product.description}
         </p>
-      )}
 
-      <div className="pt-2">
+        <div className="w-10 h-px bg-taupe" />
+
+        {/* Design picker */}
+        {product.designs && product.designs.length > 0 && (
+          <div>
+            <p className="font-body text-xs tracking-widest uppercase text-navy/50 mb-3">
+              Design
+            </p>
+            <select
+              value={selectedDesign ?? ""}
+              onChange={(e) => setSelectedDesign(e.target.value)}
+              className="w-full border border-paper-deeper bg-paper font-body text-sm text-navy px-4 py-3 focus:outline-none focus:border-navy/40 appearance-none cursor-pointer"
+            >
+              {product.designs.map((d) => (
+                <option key={d.name} value={d.name}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* Price */}
+        <div>
+          <p className="font-heading text-4xl font-light text-navy">
+            {formatPrice(product.unitPrice)}
+            <span className="font-body text-base font-normal text-navy/50 ml-2">
+              {product.unitLabel}
+            </span>
+          </p>
+          {product.bundleRules?.map((rule) => (
+            <p key={rule.label} className="font-body text-sm text-blue mt-1.5">
+              — or {rule.label}
+            </p>
+          ))}
+        </div>
+
+        {/* Add to order */}
         <Link
-          href={`/contact?subject=${encodeURIComponent(`Inquiry about "${product.title}"`)}`}
-          className="font-body text-xs tracking-widest uppercase text-navy/50 border-b border-navy/20 pb-0.5 hover:text-navy hover:border-navy/50 transition-colors"
+          href={`/order?${params.toString()}`}
+          className="block w-full sm:w-auto text-center bg-blue text-paper font-body text-xs tracking-widest uppercase px-10 py-4 hover:bg-blue-dark transition-colors"
         >
-          Inquire about this piece
+          Add to Order
         </Link>
+
+        <p className="font-body text-xs text-navy/50 leading-relaxed">
+          Made to order in Vermont — ships in 5–7 business days.
+        </p>
       </div>
     </div>
   );

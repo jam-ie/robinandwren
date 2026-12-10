@@ -1,23 +1,19 @@
-// Data access layer for the shop.
-// All shop UI imports from here — swap the implementation for real API calls
-// in Phase 2 without touching any page or component.
+import catalog, { type CatalogProduct } from "./catalog";
 
-import mockProducts, { type Product } from "./mockProducts";
-
-export type { Product, ProductVariant } from "./mockProducts";
+export type { CatalogProduct as Product };
+export type { Design, BundleRule, CatalogProduct } from "./catalog";
+export { shippingRates } from "./catalog";
 
 export async function getProducts(
-  category: Product["category"] | Product["occasionCategory"]
-): Promise<Product[]> {
-  return mockProducts.filter(
-    (p) => p.category === category || p.occasionCategory === category
-  );
+  category: CatalogProduct["category"]
+): Promise<CatalogProduct[]> {
+  return catalog.filter((p) => p.category === category);
 }
 
-export async function getProduct(id: string): Promise<Product | null> {
-  return mockProducts.find((p) => p.id === id) ?? null;
+export async function getProduct(id: string): Promise<CatalogProduct | null> {
+  return catalog.find((p) => p.id === id) ?? null;
 }
 
-export async function getAllProducts(): Promise<Product[]> {
-  return mockProducts;
+export async function getAllProducts(): Promise<CatalogProduct[]> {
+  return catalog;
 }

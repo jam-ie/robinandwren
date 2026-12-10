@@ -11,12 +11,12 @@ const linksBeforeShop = [
 ];
 
 const shopLinks = [
-  { href: "/shop/prints", label: "Prints" },
-  { href: "/shop/cards", label: "Cards" },
-  { href: "/shop/small-goods", label: "Small Goods" },
-  { href: "/shop/fabric", label: "Fabric" },
-  { href: "/shop/originals", label: "Originals" },
-  { href: "/book", label: "The Book" },
+  { href: "/book",                     label: "The Book" },
+  { href: "/shop/prints",              label: "Prints" },
+  { href: "/shop/cards",               label: "Cards" },
+  { href: "/shop/tea-towels",          label: "Tea Towels" },
+  { href: "/shop/ornaments-garland",   label: "Ornaments & Garland" },
+  { href: "/shop/gift-tags-stickers",  label: "Gift Tags & Stickers" },
 ];
 
 export default function Nav() {
