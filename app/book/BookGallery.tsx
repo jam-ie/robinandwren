@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 const images = [
   { src: "/images/book/walking in forest.webp",  alt: "Walking through the winter forest"   },
-  { src: "/images/book/benny running.webp",       alt: "Benny running through the snow"      },
+  { src: "/images/book/benny running.webp",       alt: "Oliver running through the snow"     },
   { src: "/images/book/dancing.webp",             alt: "The woodland animals dancing"         },
   { src: "/images/book/owl on branch-0001.webp", alt: "An owl perched on a branch"           },
   { src: "/images/book/squirrels-portrait.webp",  alt: "Squirrels celebrating in the forest" },

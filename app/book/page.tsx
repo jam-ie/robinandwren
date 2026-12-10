@@ -60,14 +60,23 @@ export default function BookPage() {
             <div className="w-10 h-px bg-taupe" />
 
             <p className="font-body text-base leading-8 text-navy/80">
-              Step into a snow-dusted world of wonder. On Christmas Eve, ten-year-old Benjamin Puffin ventures into the forest to discover whether the old legend is true — do the woodland animals really gather to celebrate Christmas, and do they speak just like humans for one magical night?
+              Step into a snow-dusted world of wonder. On Christmas Eve, ten-year-old Oliver Puffin ventures into the forest to discover whether the old legend is true — do the woodland animals really gather to celebrate Christmas, and do they speak just like humans for one magical night?
             </p>
             <p className="font-body text-base leading-8 text-navy/80">
-              To his amazement, Benjamin finds himself welcomed into a secret celebration of owls, foxes, rabbits, and squirrels. Together they fill the forest with candlelight, friendship, and joy — and Benjamin comes face to face with more than he ever could have imagined.
+              To his amazement, Oliver finds himself welcomed into a secret celebration of owls, foxes, rabbits, and squirrels. Together they fill the forest with candlelight, friendship, and joy — and Oliver comes face to face with more than he ever could have imagined.
             </p>
             <p className="font-body text-base leading-8 text-navy/80">
               Every page is lovingly hand-painted in traditional watercolor, capturing the wonder of winter and the magic of kindness shared. A story families will read year after year.
             </p>
+
+            <blockquote className="border-l-2 border-taupe pl-5 space-y-5">
+              <p className="font-heading text-lg font-light italic text-navy/70 leading-8">
+                &ldquo;This was going to be the year he found out if the story was true. The story was told that on Christmas Eve all the animals in the forest could talk and gathered to have their own celebration.&rdquo;
+              </p>
+              <p className="font-heading text-lg font-light italic text-navy/70 leading-8">
+                &ldquo;Suddenly Oliver could feel something flying over him and heard the quick flapping of wings. He was astonished, for the most beautiful grey owl landed on a branch and turned his head to look in every direction. And then, in a loud and very happy voice announced, &lsquo;Christmas has begun!&rsquo;&rdquo;
+              </p>
+            </blockquote>
 
             <div className="w-10 h-px bg-taupe" />
 
