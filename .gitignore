@@ -42,3 +42,4 @@ next-env.d.ts
 
 # large source files not needed for the website
 public/images/book art/
+.env.local
