@@ -1,23 +1,46 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
 import Image from "next/image";
-
-// Replace YOUR_FORM_ID with your actual Formspree form ID after signing up at formspree.io
-// Or if deploying to Netlify, replace action with "#" and add data-netlify="true" to the form element.
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
 
 function ContactForm() {
   const searchParams = useSearchParams();
-  const subject = searchParams.get("subject") ?? "";
+  const router = useRouter();
+  const defaultSubject = searchParams.get("subject") ?? "";
+
+  const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+
+    if (data.website) return;
+
+    setStatus("submitting");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || "Something went wrong.");
+      router.push("/contact/thank-you");
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    }
+  }
 
   return (
-    <form
-      action={FORMSPREE_ENDPOINT}
-      method="POST"
-      className="space-y-6"
-    >
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <input name="website" type="text" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
       <div className="grid sm:grid-cols-2 gap-6">
         <div>
           <label className="block font-body text-xs tracking-widest uppercase text-navy/60 mb-2">
@@ -52,7 +75,7 @@ function ContactForm() {
         <input
           type="text"
           name="subject"
-          defaultValue={subject}
+          defaultValue={defaultSubject}
           className="w-full bg-paper border border-paper-deeper px-4 py-3 font-body text-sm text-navy placeholder-navy/30 focus:outline-none focus:border-taupe transition-colors"
           placeholder="What's on your mind?"
         />
@@ -71,12 +94,17 @@ function ContactForm() {
         />
       </div>
 
+      {status === "error" && (
+        <p className="font-body text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-3">{errorMsg}</p>
+      )}
+
       <div className="flex justify-center">
         <button
           type="submit"
-          className="bg-blue text-paper font-body text-xs tracking-widest uppercase px-10 py-4 hover:bg-blue-dark transition-colors"
+          disabled={status === "submitting"}
+          className="bg-blue text-paper font-body text-xs tracking-widest uppercase px-10 py-4 hover:bg-blue-dark transition-colors disabled:opacity-50"
         >
-          Send Message
+          {status === "submitting" ? "Sending…" : "Send Message"}
         </button>
       </div>
     </form>
@@ -86,7 +114,6 @@ function ContactForm() {
 export default function ContactPage() {
   return (
     <>
-      {/* Page Header */}
       <section className="bg-paper pt-10 pb-0 px-6 text-center">
         <p className="font-body text-xs tracking-[0.3em] uppercase text-taupe mb-4">
           Say Hello
@@ -99,7 +126,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Form Section */}
       <section className="bg-paper-dark pb-10 px-6">
         <div className="max-w-2xl mx-auto">
           <p className="font-heading text-xl font-light italic text-navy/70 leading-relaxed mb-12 text-center pt-10">
