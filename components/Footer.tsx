@@ -1,18 +1,22 @@
 import Link from "next/link";
 import Image from "next/image";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/book", label: "The Book" },
-  { href: "/contact", label: "Contact" },
-];
+import NewsletterForm from "./NewsletterForm";
 
 export default function Footer() {
   return (
     <footer className="bg-paper border-t border-paper-deeper mt-auto">
-      <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col items-center gap-0.5">
+      <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col items-center gap-8">
+        {/* Newsletter signup */}
+        <div className="w-full max-w-md text-center">
+          <p className="font-body text-xs tracking-[0.3em] uppercase text-taupe mb-2">
+            Stay in Touch
+          </p>
+          <p className="font-heading text-lg font-light text-navy mb-4">
+            Studio news, new artwork &amp; seasonal collections
+          </p>
+          <NewsletterForm compact />
+        </div>
+
         {/* Nest + tagline — desktop only */}
         <div className="hidden md:flex flex-col items-center gap-1">
           <Image
@@ -27,7 +31,7 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Bottom row — title | copyright | instagram (desktop) / copyright | nest | instagram (mobile) */}
+        {/* Bottom row */}
         <div className="w-full flex items-center justify-between">
           <Link href="/" className="hidden md:block font-heading text-xl font-light tracking-wide text-gray-700 hover:text-blue transition-colors">
             Robin &amp; Wren Studio
