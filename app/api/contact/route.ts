@@ -58,13 +58,21 @@ export async function POST(request: NextRequest) {
 </html>`;
 
   try {
-    await resend.emails.send({
+    const { error: sendError } = await resend.emails.send({
       from: FROM,
       to: KATHY_EMAIL,
       replyTo: email,
       subject: subject ? `Contact: ${subject}` : `New message from ${name}`,
       html,
     });
+
+    if (sendError) {
+      console.error("Resend error:", sendError);
+      return NextResponse.json(
+        { error: "Failed to send message. Please email kathy@robinandwrenstudio.com directly." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch (err) {

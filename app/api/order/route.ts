@@ -198,7 +198,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await Promise.all([
+    const [kathyResult, buyerResult] = await Promise.all([
       resend.emails.send({
         from: FROM,
         to: KATHY_EMAIL,
@@ -213,6 +213,14 @@ export async function POST(request: NextRequest) {
         html: buyerHtml,
       }),
     ]);
+
+    if (kathyResult.error || buyerResult.error) {
+      console.error("Resend error:", kathyResult.error || buyerResult.error);
+      return NextResponse.json(
+        { error: "Failed to send confirmation email. Please email kathy@robinandwrenstudio.com directly." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
