@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, getAllProducts } from "@/lib/products";
@@ -83,7 +84,9 @@ export default async function ProductPage({
             </h1>
           </div>
 
-          <ProductDetail product={product} />
+          <Suspense>
+            <ProductDetail product={product} />
+          </Suspense>
         </div>
       </section>
     </>

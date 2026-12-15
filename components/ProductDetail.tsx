@@ -3,12 +3,19 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { type CatalogProduct } from "@/lib/products";
 import { formatPrice } from "@/lib/utils";
 
+function initialDesign(product: CatalogProduct, urlDesign: string | null): string | null {
+  if (urlDesign && product.designs?.some((d) => d.name === urlDesign)) return urlDesign;
+  return product.designs?.[0]?.name ?? null;
+}
+
 export default function ProductDetail({ product }: { product: CatalogProduct }) {
+  const searchParams = useSearchParams();
   const [selectedDesign, setSelectedDesign] = useState(
-    product.designs?.[0]?.name ?? null
+    initialDesign(product, searchParams.get("design"))
   );
 
   const currentDesign = product.designs?.find((d) => d.name === selectedDesign);
